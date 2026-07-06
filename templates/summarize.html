@@ -1,0 +1,93 @@
+{% extends 'layout.html' %}
+
+{% block title %}Text Summarizer{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="tool-container">
+        <!-- Header -->
+        <div class="page-header">
+            <h1 class="page-title">Text <span class="gradient-text">Summarizer</span></h1>
+            <p class="page-subtitle">Paste long educational paragraphs, articles, or notes to get structured key points and a TL;DR summary.</p>
+        </div>
+        
+        <!-- Input Card -->
+        <div class="glass-card mb-4 animate-slide-up">
+            <form id="summarize-form">
+                <div class="form-group">
+                    <label for="text" class="form-label">Enter Educational Text</label>
+                    <textarea 
+                        id="text" 
+                        class="form-control" 
+                        maxlength="5000"
+                        placeholder="Paste your notes, textbook passages, or paragraphs here..." 
+                        required
+                    ></textarea>
+                    
+                    <!-- Character Counter & Progress Bar -->
+                    <div class="char-counter-container">
+                        <span id="char-count-label">0 / 5000 characters</span>
+                        <div class="char-progress-wrapper">
+                            <div class="char-progress-bar" id="char-progress"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="summarize-submit">
+                    Summarize Notes
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="9" x2="15" y2="9"></line>
+                        <line x1="9" y1="13" x2="15" y2="13"></line>
+                        <line x1="9" y1="17" x2="13" y2="17"></line>
+                    </svg>
+                </button>
+            </form>
+        </div>
+        
+        <!-- Loading Spinner -->
+        <div class="spinner-wrapper" id="summarize-spinner">
+            <div class="spinner"></div>
+            <span class="loading-text">Genie is digesting the notes...</span>
+        </div>
+        
+        <!-- Summarizer Output -->
+        <div class="glass-card tool-output" id="summarize-output">
+            <h3 class="mb-4">Summary Dashboard</h3>
+            
+            <div class="summary-grid">
+                <!-- Left: Text Summary & Bullets -->
+                <div class="summary-details">
+                    <div>
+                        <h4 class="gradient-text">TL;DR / Overview</h4>
+                        <p id="summary-text">Summary text will be printed here.</p>
+                    </div>
+                    
+                    <div class="mt-2">
+                        <h4 class="gradient-text">Key Study Points</h4>
+                        <ul class="summary-bullets" id="summary-bullets-list">
+                            <!-- Bullet points injected from script.js -->
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Right: Stats Panel -->
+                <div class="stats-card">
+                    <div class="stat-item">
+                        <span class="stat-label">Original Words</span>
+                        <span class="stat-value" id="orig-count">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Summary Words</span>
+                        <span class="stat-value" id="sum-count">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Word Reduction</span>
+                        <span class="stat-value glow" id="reduction-pct">0%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

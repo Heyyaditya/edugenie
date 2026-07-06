@@ -1,0 +1,60 @@
+{% extends 'layout.html' %}
+
+{% block title %}Ask AI Assistant{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="tool-container">
+        <!-- Header -->
+        <div class="page-header">
+            {% if request.args.get('mode') == 'explain' %}
+                <h1 class="page-title">Concept <span class="gradient-text">Explainer</span></h1>
+                <p class="page-subtitle">Type in a concept and EduGenie will break it down into simple terms.</p>
+            {% else %}
+                <h1 class="page-title">Ask AI <span class="gradient-text">Assistant</span></h1>
+                <p class="page-subtitle">Ask questions about geography, science, database architecture, or code.</p>
+            {% endif %}
+        </div>
+        
+        <!-- Input Card -->
+        <div class="glass-card mb-4 animate-slide-up">
+            <form id="chat-form">
+                <div class="form-group">
+                    <label for="question" class="form-label">What would you like to ask?</label>
+                    <input 
+                        type="text" 
+                        id="question" 
+                        class="form-control" 
+                        placeholder="{% if request.args.get('mode') == 'explain' %}Enter a concept (e.g. Photosynthesis, Gravity)...{% else %}e.g. Which is the largest ocean?{% endif %}" 
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+                <button type="submit" class="btn btn-primary" id="chat-submit">
+                    Send Question
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </form>
+        </div>
+        
+        <!-- Loading Spinner -->
+        <div class="spinner-wrapper" id="chat-spinner">
+            <div class="spinner"></div>
+            <span class="loading-text">Genie is formulating an answer...</span>
+        </div>
+        
+        <!-- Output Display -->
+        <div class="glass-card response-card tool-output" id="chat-output">
+            <div class="response-header" id="user-question">
+                Question
+            </div>
+            <div class="response-body" id="ai-answer">
+                Answer goes here.
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

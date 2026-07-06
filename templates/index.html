@@ -1,0 +1,99 @@
+{% extends 'layout.html' %}
+
+{% block title %}Learn Smarter with AI{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Hero Section -->
+    <section class="hero animate-fade-in" id="hero">
+        <h1 class="hero-title">Learn Smarter <br><span class="gradient-text">with AI Power</span></h1>
+        <p class="hero-description">
+            EduGenie is a lightweight AI-powered educational assistant that helps students understand concepts, answer questions, generate interactive quizzes, summarize notes, and receive personalized learning recommendations.
+        </p>
+        <div class="hero-buttons">
+            <a href="#features" class="btn btn-primary">
+                Get Started
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <polyline points="19 12 12 19 5 12"></polyline>
+                </svg>
+            </a>
+            <a href="{{ url_for('chat') }}" class="btn btn-secondary">Try Demo</a>
+        </div>
+    </section>
+
+    <!-- Feature Section -->
+    <section class="section" id="features">
+        <div class="page-header text-center">
+            <h2 class="page-title">Explore <span class="gradient-text">Genie Capabilities</span></h2>
+            <p class="page-subtitle">Select a tool below to accelerate your learning speed and mastery.</p>
+        </div>
+        
+        <div class="feature-grid">
+            <!-- Feature 1: Ask AI -->
+            <div class="glass-card feature-card">
+                <div class="feature-icon-wrapper">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Intelligent Q&A</h3>
+                <p class="feature-desc">Get fast, accurate answers to any educational question instantly. Perfect for clarifying homework queries or studying complex logic.</p>
+                <a href="{{ url_for('chat') }}" class="btn btn-primary mt-auto">Ask a Question</a>
+            </div>
+
+            <!-- Feature 2: Concept Explanation -->
+            <div class="glass-card feature-card">
+                <div class="feature-icon-wrapper">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Concept Explainer</h3>
+                <p class="feature-desc">Breaks down complex terminology (like gravity, photosynthesis, etc.) into structured, simplified, and intuitive summaries.</p>
+                <a href="{{ url_for('chat') }}?mode=explain" class="btn btn-primary mt-auto">Explain Concept</a>
+            </div>
+
+            <!-- Feature 3: Quiz Generator -->
+            <div class="glass-card feature-card">
+                <div class="feature-icon-wrapper">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"></path>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Quiz Generator</h3>
+                <p class="feature-desc">Generate customized, multiple-choice quizzes on Python, SQL, Geography, or any specified topic to test your knowledge retention.</p>
+                <a href="{{ url_for('quiz') }}" class="btn btn-primary mt-auto">Generate Quiz</a>
+            </div>
+
+            <!-- Feature 4: Text Summarization -->
+            <div class="glass-card feature-card">
+                <div class="feature-icon-wrapper">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 6h16M4 12h10M4 18h16"></path>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Text Summarization</h3>
+                <p class="feature-desc">Paste long educational paragraphs or book pages to extract compact summaries, TL;DR segments, and critical key bullet points.</p>
+                <a href="{{ url_for('summarize') }}" class="btn btn-primary mt-auto">Summarize Notes</a>
+            </div>
+
+            <!-- Feature 5: Learning Roadmap -->
+            <div class="glass-card feature-card">
+                <div class="feature-icon-wrapper">
+                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 18l6-6-6-6"></path>
+                        <path d="M3 12h18"></path>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Learning Roadmap</h3>
+                <p class="feature-desc">Generate step-by-step visual timelines for SQL, Python, or Web Development, organizing concepts from Beginner to Advanced.</p>
+                <a href="{{ url_for('roadmap') }}" class="btn btn-primary mt-auto">Create Roadmap</a>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

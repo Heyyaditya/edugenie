@@ -1,0 +1,96 @@
+{% extends 'layout.html' %}
+
+{% block title %}About EduGenie{% endblock %}
+
+{% block content %}
+<div class="container animate-fade-in">
+    <div class="page-header text-center">
+        <h1 class="page-title">About <span class="gradient-text">EduGenie</span></h1>
+        <p class="page-subtitle">Learn about our mission, design, and architecture.</p>
+    </div>
+    
+    <div class="about-grid">
+        <!-- Left Column: Mission and Features -->
+        <div class="glass-card">
+            <h2 class="mb-4">Our Mission</h2>
+            <p>
+                EduGenie is a lightweight, AI-powered educational assistant designed to streamline the studying workflow for students, self-learners, and educators. By utilizing generative educational strategies, EduGenie offers interactive studying tools to verify understanding, outline complex subjects, and synthesize content.
+            </p>
+            <p>
+                The platform aims to remove friction from studying. Instead of getting bogged down by voluminous chapters or unstructured learning paths, users can generate direct answers, interactive self-tests, summaries, and roadmaps within seconds.
+            </p>
+            
+            <h3 class="mt-4 mb-2">Core Tools</h3>
+            <div class="about-features-list">
+                <div class="about-feature-item">
+                    <div class="about-feature-bullet">
+                        <svg class="about-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                    </div>
+                    <div class="about-feature-text">
+                        <h4>Intelligent Q&A</h4>
+                        <p>Ask questions on science, geography, database code, or other educational topics to get clear explanations.</p>
+                    </div>
+                </div>
+                
+                <div class="about-feature-item">
+                    <div class="about-feature-bullet">
+                        <svg class="about-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 11l3 3L22 4"></path>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                    </div>
+                    <div class="about-feature-text">
+                        <h4>Quiz Generator</h4>
+                        <p>Evaluate your retention of Python, SQL, and geography concepts through auto-generated multiple choice questions.</p>
+                    </div>
+                </div>
+                
+                <div class="about-feature-item">
+                    <div class="about-feature-bullet">
+                        <svg class="about-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 6h16M4 12h10M4 18h16"></path>
+                        </svg>
+                    </div>
+                    <div class="about-feature-text">
+                        <h4>Text Summarizer</h4>
+                        <p>Synthesize large passages of notes, documents, or research papers down to high-yield bullet points.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column: Tech Stack -->
+        <div class="glass-card">
+            <h2 class="mb-4">Technology Stack</h2>
+            <p>
+                EduGenie is engineered to be extremely fast, robust, and clean, deliberately avoiding complex or bulky javascript frameworks.
+            </p>
+            
+            <h4 class="mt-4 mb-2">Backend Architecture</h4>
+            <div class="tech-tag-container">
+                <span class="tech-tag active">Python 3</span>
+                <span class="tech-tag active">Flask Framework</span>
+                <span class="tech-tag">Werkzeug WSGI</span>
+                <span class="tech-tag">Modular AI Utilities</span>
+            </div>
+            
+            <h4 class="mt-4 mb-2">Frontend Architecture</h4>
+            <div class="tech-tag-container">
+                <span class="tech-tag active">HTML5 Semantics</span>
+                <span class="tech-tag active">CSS3 Custom Variables</span>
+                <span class="tech-tag active">Vanilla JavaScript</span>
+                <span class="tech-tag">AJAX Fetch API</span>
+                <span class="tech-tag">Google Fonts API</span>
+                <span class="tech-tag">Glassmorphic UI Design</span>
+            </div>
+            
+            <h4 class="mt-4 mb-2">Clean API Design</h4>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem;">
+                The application routes are fully decoupled. The frontend communicates with the server via structured JSON POST interfaces, making it simple to plug in real LLM APIs (e.g. Gemini, OpenAI) in the future without changing any HTML or CSS files.
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

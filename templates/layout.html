@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGenie - {% block title %}AI Educational Assistant{% endblock %}</title>
+    
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="EduGenie is a lightweight AI-powered educational assistant designed to simplify and enhance learning through question answering, quizzes, text summaries, and learning roadmaps.">
+    <meta name="keywords" content="EduGenie, AI assistant, educational assistant, quiz generator, text summarizer, learning roadmap, SQL, Python">
+    <meta name="author" content="EduGenie Team">
+    
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Background Glows -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="nav-logo" id="nav-logo">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <span class="logo-text">Edu<span class="gradient-text">Genie</span></span>
+            </a>
+            
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="{{ url_for('index') }}" class="nav-link {% if request.path == '/' %}active{% endif %}" id="nav-home">Home</a>
+                <a href="{{ url_for('chat') }}" class="nav-link {% if request.path == '/chat' %}active{% endif %}" id="nav-chat">Ask AI</a>
+                <a href="{{ url_for('quiz') }}" class="nav-link {% if request.path == '/quiz' %}active{% endif %}" id="nav-quiz">Quiz Generator</a>
+                <a href="{{ url_for('summarize') }}" class="nav-link {% if request.path == '/summarize' %}active{% endif %}" id="nav-summarize">Summarizer</a>
+                <a href="{{ url_for('roadmap') }}" class="nav-link {% if request.path == '/roadmap' %}active{% endif %}" id="nav-roadmap">Learning Roadmap</a>
+                <a href="{{ url_for('about') }}" class="nav-link {% if request.path == '/about' %}active{% endif %}" id="nav-about">About</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content wrapper -->
+    <main class="main-content" id="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <svg class="logo-icon-small" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+                <span class="footer-logo-text">Edu<span class="gradient-text">Genie</span></span>
+            </div>
+            <p class="footer-description">Simplifying and enhancing learning through GenAI. Real-time solutions for students and educators.</p>
+            <div class="footer-divider"></div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 EduGenie AI. Created with Flask and Vanilla JS. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Javascript File -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

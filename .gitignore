@@ -1,0 +1,11 @@
+# Environment credentials
+.env
+
+# Python build and cache artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ipynb_checkpoints/
+/utils/__pycache__/

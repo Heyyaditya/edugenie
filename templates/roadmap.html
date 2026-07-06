@@ -1,0 +1,54 @@
+{% extends 'layout.html' %}
+
+{% block title %}Learning Roadmap Generator{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="tool-container">
+        <!-- Header -->
+        <div class="page-header">
+            <h1 class="page-title">Learning <span class="gradient-text">Roadmap</span></h1>
+            <p class="page-subtitle">Map out your pathway! Type in a subject to get a structured visual guide from Beginner to Advanced.</p>
+        </div>
+        
+        <!-- Topic Input Card -->
+        <div class="glass-card mb-4 animate-slide-up">
+            <form id="roadmap-form">
+                <div class="form-group">
+                    <label for="topic" class="form-label">Subject / Topic</label>
+                    <input 
+                        type="text" 
+                        id="topic" 
+                        class="form-control" 
+                        placeholder="e.g. SQL, Python, Web Development, or any customized topic" 
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="roadmap-submit">
+                    Generate Roadmap
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                    </svg>
+                </button>
+            </form>
+        </div>
+        
+        <!-- Loading Spinner -->
+        <div class="spinner-wrapper" id="roadmap-spinner">
+            <div class="spinner"></div>
+            <span class="loading-text">Genie is charting your roadmap...</span>
+        </div>
+        
+        <!-- Timeline Output -->
+        <div class="glass-card tool-output" id="roadmap-output">
+            <h2 id="roadmap-topic-title" class="mb-4 gradient-text text-center">Learning Roadmap</h2>
+            
+            <div class="roadmap-timeline" id="timeline-container">
+                <!-- Timeline items dynamically injected from script.js -->
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

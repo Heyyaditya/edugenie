@@ -1,0 +1,78 @@
+{% extends 'layout.html' %}
+
+{% block title %}Quiz Generator{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="tool-container">
+        <!-- Header -->
+        <div class="page-header">
+            <h1 class="page-title">Quiz <span class="gradient-text">Generator</span></h1>
+            <p class="page-subtitle">Test your retention! Enter a topic and the number of multiple-choice questions you want.</p>
+        </div>
+        
+        <!-- Form Options Card -->
+        <div class="glass-card mb-4 animate-slide-up">
+            <form id="quiz-form">
+                <div class="form-group">
+                    <label for="topic" class="form-label">Quiz Topic</label>
+                    <input 
+                        type="text" 
+                        id="topic" 
+                        class="form-control" 
+                        placeholder="e.g. Python, SQL, Geography, or any custom topic" 
+                        required
+                        autocomplete="off"
+                    >
+                </div>
+                
+                <div class="form-group">
+                    <label for="num_questions" class="form-label">Number of Questions</label>
+                    <input 
+                        type="number" 
+                        id="num_questions" 
+                        class="form-control" 
+                        min="1" 
+                        max="10" 
+                        value="3" 
+                        required
+                    >
+                </div>
+                
+                <button type="submit" class="btn btn-primary" id="quiz-submit">
+                    Generate Quiz
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                </button>
+            </form>
+        </div>
+        
+        <!-- Loading Spinner -->
+        <div class="spinner-wrapper" id="quiz-spinner">
+            <div class="spinner"></div>
+            <span class="loading-text">Genie is compiling questions...</span>
+        </div>
+        
+        <!-- Quiz Output Container -->
+        <div class="glass-card tool-output" id="quiz-output">
+            <h3 class="mb-4">Quiz Questions</h3>
+            <div id="quiz-questions-container">
+                <!-- Dynamically injected questions from script.js -->
+            </div>
+            
+            <div class="quiz-submit-section">
+                <button type="button" class="btn btn-primary" id="submit-answers-btn">
+                    Grade Quiz
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </button>
+                <div class="quiz-score-badge" id="quiz-score-badge" style="display: none;">
+                    Score: 0 / 0
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
